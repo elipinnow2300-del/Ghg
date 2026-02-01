@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+    }
+    input {
+      width: 300px;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 40px;
+    }
+    img {
+      width: 250px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Search</h1>
+  <input id="query" placeholder="Search anything">
+  <button onclick="search()">Search</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function search() {
+      const q = document.getElementById("query").value.toLowerCase();
+      const result = document.getElementById("result");
+
+      if (q === "cute girl") {
+        result.innerHTML = `
+          <h2>Search result for "${q}"</h2>
+          <p>Top result found</p>
+          <img src="yourimage.jpg">
+        `;
+      } else {
+        result.innerHTML = `<p>No results found</p>`;
+      }
+    }
+  </script>
+
+</body>
+</html>
